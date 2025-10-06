@@ -1,0 +1,95 @@
+<div class="register-container">
+  <h2>Create your account</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (step === 1) {
+      <div class="form-field">
+        <div id="role" class="role-options">
+          <label>
+            <input type="radio" formControlName="role" value="INDIVIDUAL" />
+            I am an Individual
+          </label>
+          <label>
+            <input type="radio" formControlName="role" value="COMPANY" />
+            We are a Company
+          </label>
+        </div>
+        @if (form.get('role')?.hasError('required') && form.get('role')?.touched) {
+          <div class="error">Please select an option.</div>
+        }
+      </div>
+      <button type="button" (click)="nextStep()">Next</button>
+    } @else {
+      <div class="form-field">
+        <label>I want to sign up with</label>
+        <div class="role-options">
+          <label>
+            <input type="radio" formControlName="identifierType" value="EMAIL" />
+            Email
+          </label>
+          <label>
+            <input type="radio" formControlName="identifierType" value="PHONE" />
+            Mobile number
+          </label>
+        </div>
+        <div class="form-field">
+          <label for="identifier">{{ form.get('identifierType')?.value === 'EMAIL' ? 'Email address' : 'Mobile number' }}</label>
+          <input id="identifier" [type]="form.get('identifierType')?.value === 'EMAIL' ? 'email' : 'tel'" formControlName="identifier" [placeholder]="form.get('identifierType')?.value === 'EMAIL' ? 'you@example.com' : '+1234567890'" [class.invalid]="form.get('identifier')?.invalid && form.get('identifier')?.touched" />
+          @if (form.get('identifier')?.hasError('required') && form.get('identifier')?.touched) {
+            <div class="error">This field is required.</div>
+          }
+          @if (form.get('identifier')?.hasError('pattern') && form.get('identifier')?.touched && form.get('identifierType')?.value === 'EMAIL') {
+            <div class="error">Enter a valid email address.</div>
+          }
+          @if (form.get('identifier')?.hasError('pattern') && form.get('identifier')?.touched && form.get('identifierType')?.value === 'PHONE') {
+            <div class="error">Enter a valid mobile number.</div>
+          }
+        </div>
+      </div>
+
+    <div class="form-field">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" [class.invalid]="form.get('password')?.invalid && form.get('password')?.touched" />
+      @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
+        <div class="error">Password is required.</div>
+      }
+      @if (form.get('password')?.hasError('minlength') && form.get('password')?.touched) {
+        <div class="error">Password must be at least 8 characters.</div>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" [class.invalid]="passwordsDontMatch && form.get('confirmPassword')?.touched" />
+      @if (form.get('confirmPassword')?.hasError('required') && form.get('confirmPassword')?.touched) {
+        <div class="error">Confirmation is required.</div>
+      }
+      @if (passwordsDontMatch) {
+        <div class="error">Passwords do not match.</div>
+      }
+    </div>
+    
+    <div class="form-field checkbox">
+      <label>
+        <input type="checkbox" formControlName="acceptTerms" />
+        I accept the terms
+      </label>
+      @if (form.get('acceptTerms')?.hasError('required') && form.get('acceptTerms')?.touched) {
+        <div class="error">You must accept the terms.</div>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="previousStep()">Back</button>
+      <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Creating account...' : 'Create account' }}</button>
+    </div>
+    <p>Already have an account? <a href="/login">Login</a></p>
+    @if (submitSuccess) {
+      <div class="success">Registration successful.</div>
+    }
+    @if (submitError) {
+      <div class="error">{{ submitError }}</div>
+    }    
+  }
+  </form>
+</div> 

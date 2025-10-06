@@ -1,0 +1,12 @@
+<app-navbar></app-navbar>
+<div class="layout">
+  <button class="toggle-btn" (click)="collapsed = !collapsed">
+    ☰
+  </button>
+
+  <app-sidebar [collapsed]="collapsed"></app-sidebar>
+
+  <div class="main">
+    <router-outlet></router-outlet>
+  </div>
+</div>

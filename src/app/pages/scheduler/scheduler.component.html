@@ -1,0 +1,74 @@
+<div class="scheduler-container">
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="left-actions">
+      <button (click)="refresh()" title="Refresh">🔄</button>
+      <button (click)="toggleCalendar()" title="Toggle Calendar">📅</button>
+      <button (click)="toggleNotes()" title="Toggle Notes">📝</button>
+    </div>
+
+    <div class="filters">
+      <select [(ngModel)]="selectedProvider">
+        <option [ngValue]="null">Select Provider</option>
+        <option *ngFor="let p of providers" [ngValue]="p">{{ p.name }}</option>
+      </select>
+
+      <select [(ngModel)]="selectedFacility">
+        <option [ngValue]="null">Select Facility</option>
+        <option *ngFor="let f of facilities" [ngValue]="f">{{ f.name }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Left: Time Slots / Appointments -->
+    <div class="schedule">
+      <div class="time-row" *ngFor="let slot of timeSlots">
+        <div class="time">{{ slot }}</div>
+        <div class="appointment" [class.empty]="!appointments[slot]">
+          <div *ngIf="appointments[slot]">
+            <strong>{{ appointments[slot].patient }}</strong>
+            <span>{{ appointments[slot].details }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Calendar + Reminders -->
+    <div class="calendar-reminders">
+      
+      <div class="calendar-panel" *ngIf="showCalendar">
+        <div class="calendar-header">Calendar</div>
+        <div class="calendar">📅 <!-- TODO: integrate real calendar --></div>
+      </div>
+
+      <div class="reminders-panel" *ngIf="showNotes">
+        <div class="reminders-header">Reminders</div>
+        <table class="reminders-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Patient Name</th>
+              <th>Phone No</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reminders">
+              <td>{{ r.time }}</td>
+              <td>{{ r.patient }}</td>
+              <td>{{ r.phone }}</td>
+            </tr>
+            <tr *ngIf="reminders.length === 0">
+              <td colspan="3" class="empty">No reminders</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

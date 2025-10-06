@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="navbar__left">
+    <a routerLink="/home" class="navbar__brand" (click)="closeMenu()">
+      <span class="navbar__title"></span>
+    </a>
+  </div>
+  <div class="navbar__right">
+    @if (!isLoggedIn) {
+      <a routerLink="/register" class="navbar__link">Register</a>
+      <a routerLink="/login" class="navbar__link">Login</a>
+    } @else {
+      <button class="navbar__hamburger" type="button" (click)="toggleMenu(); $event.stopPropagation()" aria-label="Menu" [attr.aria-expanded]="menuOpen() ? 'true' : 'false'">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    }
+  </div>
+</nav>

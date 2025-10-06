@@ -1,0 +1,60 @@
+<nav class="sidebar" [class.collapsed]="collapsed">
+  <ul class="nav-list">
+    <!-- Favorites -->
+    <li>
+      <a class="nav-item" (click)="toggleFavorites()">
+        ⭐ <span *ngIf="!collapsed">Favorites</span>
+      </a>
+      <div class="dropdown" *ngIf="showFavorites && !collapsed">
+        <div *ngIf="favorites.length === 0" class="empty">
+          No Favorites configured
+        </div>
+        <ul *ngIf="favorites.length > 0">
+          <li *ngFor="let fav of favorites">
+            <a [routerLink]="fav.link">{{ fav.name }}</a>
+          </li>
+        </ul>
+      </div>
+    </li>
+
+    <!-- File -->
+    <li>
+      <a class="nav-item" (click)="setActiveTab('file')">
+        📁 <span *ngIf="!collapsed">File</span>
+      </a>
+      <div class="dropdown" *ngIf="activeTab === 'file' && !collapsed">
+        <ul>
+          <li><a routerLink="/patients">Patients</a></li>
+          <li><a routerLink="/appointments">Appointments</a></li>
+          <li><a routerLink="/billing">Billing</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <!-- Messages -->
+    <li>
+      <a class="nav-item" (click)="setActiveTab('messages')">
+        ✉ <span *ngIf="!collapsed">Messages</span>
+      </a>
+      <div class="dropdown" *ngIf="activeTab === 'messages' && !collapsed">
+        <ul>
+          <li><a routerLink="/inbox">Inbox</a></li>
+          <li><a routerLink="/sent">Sent</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <!-- Reports -->
+    <li>
+      <a class="nav-item" (click)="setActiveTab('reports')">
+        📊 <span *ngIf="!collapsed">Reports</span>
+      </a>
+      <div class="dropdown" *ngIf="activeTab === 'reports' && !collapsed">
+        <ul>
+          <li><a routerLink="/daily">Daily</a></li>
+          <li><a routerLink="/monthly">Monthly</a></li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</nav>

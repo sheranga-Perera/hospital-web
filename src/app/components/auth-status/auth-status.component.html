@@ -1,0 +1,23 @@
+@if (isLoggedIn) {
+  <div class="auth-card">
+    <div class="row">
+      <span>Status:</span>
+      <strong>Logged in</strong>
+    </div>
+    <div class="row">
+      <span>Token:</span>
+      <code>{{ (token?.slice(0, 12) ?? '') + '...' }}</code>
+    </div>
+    <button (click)="logout()">Logout</button>
+  </div>
+} @else {
+  <div class="auth-card">
+    <div class="row">
+      <span>Status:</span>
+      <strong>Not logged in</strong>
+    </div>
+    <a routerLink="/login" class="link">Go to login</a>
+  </div>
+}
+
+
